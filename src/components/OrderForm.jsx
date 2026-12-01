@@ -3,10 +3,9 @@ import "react-phone-number-input/style.css";
 import PhoneInput from "react-phone-number-input/input";
 import OrderList from "./OrderList";
 import "./OrderForm.css";
+import { ToastContainer, toast } from "react-toastify";
 
 export default function OrderForm() {
-  const [result, setResult] = useState("");
-
   const onSubmit = async (event) => {
     event.preventDefault();
     const formData = new FormData(event.target);
@@ -18,117 +17,165 @@ export default function OrderForm() {
     });
 
     const data = await response.json();
-    setResult(data.success ? "Success!" : "Error");
+    // setResult(data.success ? <p style={{}}>Your order has been placed! If you need to make changes to your order please email <a style={{textDecoration: 'underline'}} href="mailto:kimchilykitchen@gmail.com">kimchilykitchen@gmail.com</a></p> : <p>Your order could not be submitted. Please let us know at <a style={{textDecoration: 'underline'}} href="mailto:kimchilykitchen@gmail.com">kimchilykitchen@gmail.com</a></p>);
+    setResult(data.success ? orderSuccess : orderFailed);
   };
+
+  const orderSuccess = () =>
+    toast(
+      <p style={{}}>
+        Your order has been placed! If you need to make changes to your order
+        please email{" "}
+        <a
+          style={{ textDecoration: "underline" }}
+          href="mailto:kimchilykitchen@gmail.com"
+        >
+          kimchilykitchen@gmail.com
+        </a>
+      </p>,
+      { toastId: "unique-save-id" },
+    );
+
+  const orderFailed = () =>
+    toast(
+      <p style={{}}>
+        ERROR: Your order could not be placed. Please let us know at{" "}
+        <a
+          style={{ textDecoration: "underline" }}
+          href="mailto:kimchilykitchen@gmail.com"
+        >
+          kimchilykitchen@gmail.com
+        </a>
+      </p>,
+      { toastId: "unique-save-id" },
+    );
 
   const [value, setValue] = useState();
 
   const [delivery, setDelivery] = useState(null);
 
   return (
-    <form
-      onSubmit={onSubmit}
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-      }}
-    >
-      <OrderList />
+    <div>
+      <ToastContainer
+        position="top-center"
+        autoClose={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable={false}
+        theme="light"
+      />
 
-      <div>
-        <label className="contactFields">
-          <h4>Name</h4>
+      <form
+        onSubmit={onSubmit}
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+        }}
+      >
+        <OrderList />
 
-          <input type="text" name="name" required />
-        </label>
+        <div>
+          <label className="contactFields">
+            <h4>Name</h4>
 
-        <label className="contactFields">
-          <h4>Phone Number</h4>
+            <input type="text" name="name" placeholder="(required)" required />
+          </label>
 
-          <PhoneInput
-            country="CA"
-            name="Phone Number"
-            placeholder="(555) 555-5555"
-            value={value}
-            onChange={setValue}
-          />
-        </label>
+          <label className="contactFields">
+            <h4>Phone Number</h4>
 
-        <label className="contactFields">
-          <h4>Email</h4>
+            <PhoneInput
+              country="CA"
+              name="Phone Number"
+              placeholder="(required)"
+              value={value}
+              onChange={setValue}
+            />
+          </label>
 
-          <input type="email" name="email" required />
-        </label>
-      </div>
+          <label className="contactFields">
+            <h4>Email</h4>
 
-      <br />
+            <input
+              type="email"
+              name="email"
+              placeholder="(required)"
+              required
+            />
+          </label>
+        </div>
 
-      <div id="deliveryRadio">
-        <label>
-          <h4>Delivery</h4>
-          <input
-            type="radio"
-            name="delivery"
-            value="yes"
-            checked={delivery === true}
-            onChange={() => {
-              setDelivery(true);
-              console.log(delivery);
-            }}
-            required
-          />
-        </label>
+        <br />
 
-        <label>
-          <h4>Pick up</h4>
-          <input
-            type="radio"
-            name="delivery"
-            value="no"
-            checked={delivery === false}
-            onChange={() => {
-              setDelivery(false);
-              console.log(delivery);
-            }}
-            required
-          />
-        </label>
-      </div>
-      <div>
-        {delivery && (
-          <div>
-            <label className="contactFields">
-              <h4>Address</h4>
-              <div id="addressFields">
-                <input
-                  type="text"
-                  name="addressLine1"
-                  autoComplete="address-line1"
-                  placeholder="Street address"
-                  required
-                />
-                <input
-                  type="text"
-                  name="addressLine2"
-                  autoComplete="address-line2"
-                  placeholder="Apartment, suite, etc. (optional)"
-                />
-                <input
-                  type="text"
-                  name="city"
-                  autoComplete="address-level2"
-                  placeholder="City"
-                  required
-                />
-              </div>
-            </label>
-          </div>
-        )}
-      </div>
+        <div id="deliveryRadio">
+          <label>
+            <h4>Delivery</h4>
+            <input
+              type="radio"
+              name="delivery"
+              value="yes"
+              checked={delivery === true}
+              onChange={() => {
+                setDelivery(true);
+              }}
+              required
+            />
+          </label>
 
-      <button type="submit">Submit</button>
-      <p>{result}</p>
-    </form>
+          <label>
+            <h4>Pick up</h4>
+            <input
+              type="radio"
+              name="delivery"
+              value="no"
+              checked={delivery === false}
+              onChange={() => {
+                setDelivery(false);
+              }}
+              required
+            />
+          </label>
+        </div>
+        <div>
+          {delivery && (
+            <div>
+              <label className="contactFields">
+                <h4>Address</h4>
+                <div id="addressFields">
+                  <input
+                    type="text"
+                    name="addressLine1"
+                    autoComplete="address-line1"
+                    placeholder="Street address"
+                    required
+                  />
+                  <input
+                    type="text"
+                    name="addressLine2"
+                    autoComplete="address-line2"
+                    placeholder="Apartment, suite, etc. (optional)"
+                  />
+                  <input
+                    type="text"
+                    name="city"
+                    autoComplete="address-level2"
+                    placeholder="City"
+                    required
+                  />
+                </div>
+              </label>
+            </div>
+          )}
+        </div>
+        <div className="buttonContainer">
+          <button type="submit" className="button">
+            Send your order!
+          </button>
+        </div>
+      </form>
+    </div>
   );
 }

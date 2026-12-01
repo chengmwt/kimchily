@@ -148,21 +148,22 @@ const OrderList = () => {
         <div className="orderListKimchiFriedRice">
           {/* Fresh Kimchi */}
           {/* <h3 className="soldOut">Original Kimchi</h3> */}
-          <h3>Kimchi Fried Rice</h3>
+          <h3 style={{marginBottom: 5}}>Kimchi Fried Rice</h3>
           <div className="orderPrice">
             <h4>
               $13.00
               <input
                 type="number"
-                name="Extra Spicy Kimchi (lg)"
+                name="Kimchi Fried Rice"
                 placeholder="qty"
                 onChange={(e) => setFriedRiceQty(e.target.value)}
               />
             </h4>
           </div>
-          <div></div>
-          <div className="orderPrice">
+          <div>
             <h4>(+ drumstick for $2.00)</h4>
+          </div>
+          <div className="orderPrice">
             <label>
               <h5>Yes</h5>
               <input
