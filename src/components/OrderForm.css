@@ -1,0 +1,26 @@
+.contactFields {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.contactFields input {
+    width: 50%;
+}
+
+#deliveryRadio {
+    display: flex;
+    margin-top: 20px;
+    margin-bottom: 5px;
+}
+
+#addressFields {
+    display: flex;
+    flex-grow: .5;
+    flex-direction: column;
+    justify-content: end;
+}
+
+#addressFields input {
+    width: auto;
+}

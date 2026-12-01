@@ -35,24 +35,17 @@ import "./OrderList.css";
 // }
 
 const OrderList = () => {
-  function handleSubmit(e) {
-    // Prevent the browser from reloading the page
-    e.preventDefault();
-    console.log(deliveryRequired);
-  }
-
-  const [deliveryRequired, setDeliveryRequired] = useState("no");
+  const [regOrgQty, setRegOrgQty] = useState(0);
+  const [lgOrgQty, setLgOrgQty] = useState(0);
+  const [regAgedQty, setRegAgedQty] = useState(0);
+  const [lgAgedQty, setLgAgedQty] = useState(0);
+  const [regSpicyQty, setRegSpicyQty] = useState(0);
+  const [lgSpicyQty, setLgSpicyQty] = useState(0);
+  const [friedRiceQty, setFriedRiceQty] = useState(0);
+  const [drumstick, setDrumstick] = useState(null);
 
   return (
     <div className="orderListContainer">
-      {/* <form method="post" onSubmit={handleSubmit}> */}
-      {/* <form
-        method="post"
-        action="mailto:muffinccc@gmail.com?subject=Your KIMCHILY order"
-        enctype="text/plain"
-        onSubmit={handleSubmit}
-      > */}
-
       {/* Kimchi Order List -------------------------------------------------- */}
       <div className="kimchiOrderList">
         <div className="kimchiOrderListHeader">
@@ -71,22 +64,26 @@ const OrderList = () => {
           {/* <h3 className="soldOut">Original Kimchi</h3> */}
           <h3>Original Kimchi</h3>
           <div className="orderPrice">
-            <h4>$12.00</h4>
-            {/* <input
-              type="text"
-              name="Original Kimchi (S)"
-              placeholder="qty"
-              className="qtyInput"
-            /> */}
+            <h4>
+              $12.00
+              <input
+                type="number"
+                name="Original Kimchi (reg)"
+                placeholder="qty"
+                onChange={(e) => setRegOrgQty(e.target.value)}
+              />
+            </h4>
           </div>
           <div className="orderPrice">
-            <h4>$16.00</h4>
-            {/* <input
-              type="text"
-              name="Original Kimchi (L)"
-              placeholder="qty"
-              className="qtyInput"
-            /> */}
+            <h4>
+              $16.00
+              <input
+                type="number"
+                name="Original Kimchi (lg)"
+                placeholder="qty"
+                onChange={(e) => setLgOrgQty(e.target.value)}
+              />
+            </h4>
           </div>
         </div>
         <div className="orderListAged">
@@ -94,22 +91,26 @@ const OrderList = () => {
           <h3>Aged Kimchi</h3>
           {/* Aged Kimchi */}
           <div className="orderPrice">
-            <h4>$13.00</h4>
-            {/* <input
-              type="text"
-              name="Aged Kimchi (S)"
-              placeholder="qty"
-              className="qtyInput"
-            /> */}
+            <h4>
+              $13.00
+              <input
+                type="number"
+                name="Aged Kimchi (reg)"
+                placeholder="qty"
+                onChange={(e) => setRegAgedQty(e.target.value)}
+              />
+            </h4>
           </div>
           <div className="orderPrice">
-            <h4>$17.00</h4>
-            {/* <input
-              type="text"
-              name="Aged Kimchi (L)"
-              placeholder="qty"
-              className="qtyInput"
-            /> */}
+            <h4>
+              $17.00
+              <input
+                type="number"
+                name="Aged Kimchi (lg)"
+                placeholder="qty"
+                onChange={(e) => setLgAgedQty(e.target.value)}
+              />
+            </h4>
           </div>
         </div>
         <div className="orderListSpicy">
@@ -117,58 +118,28 @@ const OrderList = () => {
           <h3>Extra Spicy Kimchi</h3>
           {/* Spicy Kimchi */}
           <div className="orderPrice">
-            <h4>$13.00</h4>
-            {/* <input
-              type="text"
-              name="Extra Spicy Kimchi (S)"
-              placeholder="qty"
-              className="qtyInput"
-            /> */}
+            <h4>
+              $13.00
+              <input
+                type="number"
+                name="Extra Spicy Kimchi (reg)"
+                placeholder="qty"
+                onChange={(e) => setRegSpicyQty(e.target.value)}
+              />
+            </h4>
           </div>
           <div className="orderPrice">
-            <h4>$17.00</h4>
-            {/* <input
-              type="text"
-              name="Extra Spicy Kimchi (L)"
-              placeholder="qty"
-              className="qtyInput"
-            /> */}
+            <h4>
+              $17.00
+              <input
+                type="number"
+                name="Extra Spicy Kimchi (lg)"
+                placeholder="qty"
+                onChange={(e) => setLgSpicyQty(e.target.value)}
+              />
+            </h4>
           </div>
         </div>
-        {/* <h4>Name</h4>
-        <input type="text" name="Name" required/>
-        <h4>Contact Number</h4>{" "}
-        <input
-          type="text"
-          name="Phone Number"
-          required
-        />
-        <h4>Delivery Address </h4>{" "}
-        <input
-          type="text"
-          name="Delivery Address"
-          placeholder="(if applicable)"
-          required={deliveryRequired}
-        />
-        <label>
-          <input
-            type="radio"
-            name="Delivery"
-            value="no"
-            defaultChecked={true}
-            onChange={() => setDeliveryRequired('no')}
-            onClick={console.log('no')}
-          />
-          Pick up
-        </label>
-        <label>
-          <input type="radio" name="Delivery" value="yes" onChange={() => setDeliveryRequired('yes')} onClick={console.log('yes')}/>
-          Delivery
-        </label>
-        <div>
-          <button type="submit">Submit Order by Email</button>
-        </div>
-      </form> */}
       </div>
 
       {/* Food Order List -------------------------------------------------- */}
@@ -179,13 +150,48 @@ const OrderList = () => {
           {/* <h3 className="soldOut">Original Kimchi</h3> */}
           <h3>Kimchi Fried Rice</h3>
           <div className="orderPrice">
-            <h4>$13.00 (+ drumstick for $2.00)</h4>
-            {/* <input
-              type="text"
-              name="Original Kimchi (L)"
-              placeholder="qty"
-              className="qtyInput"
-            /> */}
+            <h4>
+              $13.00
+              <input
+                type="number"
+                name="Extra Spicy Kimchi (lg)"
+                placeholder="qty"
+                onChange={(e) => setFriedRiceQty(e.target.value)}
+              />
+            </h4>
+          </div>
+          <div></div>
+          <div className="orderPrice">
+            <h4>(+ drumstick for $2.00)</h4>
+            <label>
+              <h5>Yes</h5>
+              <input
+                type="radio"
+                name="drumstick"
+                value="yes"
+                checked={drumstick === true}
+                onChange={() => {
+                  setDrumstick(true);
+                  console.log(delivery);
+                }}
+                required
+              />
+            </label>
+
+            <label>
+              <h5>No</h5>
+              <input
+                type="radio"
+                name="drumstick"
+                value="no"
+                checked={drumstick === false}
+                onChange={() => {
+                  setDrumstick(false);
+                  console.log(delivery);
+                }}
+                required
+              />
+            </label>
           </div>
         </div>
         {/* <div className="orderListKimchiStew">
@@ -194,41 +200,6 @@ const OrderList = () => {
             <h4>$16.00 (+steamed rice for $1.00)</h4>
           </div>
         </div> */}
-
-        {/* <h4>Name</h4>
-        <input type="text" name="Name" required/>
-        <h4>Contact Number</h4>{" "}
-        <input
-          type="text"
-          name="Phone Number"
-          required
-        />
-        <h4>Delivery Address </h4>{" "}
-        <input
-          type="text"
-          name="Delivery Address"
-          placeholder="(if applicable)"
-          required={deliveryRequired}
-        />
-        <label>
-          <input
-            type="radio"
-            name="Delivery"
-            value="no"
-            defaultChecked={true}
-            onChange={() => setDeliveryRequired('no')}
-            onClick={console.log('no')}
-          />
-          Pick up
-        </label>
-        <label>
-          <input type="radio" name="Delivery" value="yes" onChange={() => setDeliveryRequired('yes')} onClick={console.log('yes')}/>
-          Delivery
-        </label>
-        <div>
-          <button type="submit">Submit Order by Email</button>
-        </div>
-      </form> */}
       </div>
     </div>
   );

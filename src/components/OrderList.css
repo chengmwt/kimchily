@@ -28,7 +28,7 @@
   margin-bottom: 20px;
 }
 
-.orderPrice h4 {
+.orderPrice {
   text-align: right;
 }
 
@@ -66,4 +66,30 @@
 .orderListKimchiStew {
   display: grid;
   grid-template-columns: 1fr 1fr;
+}
+
+
+/* Form qty fields ---------------------------------------------------- */
+
+input {
+  width: 30px;
+  margin-left: 5px;
+}
+
+/* Chrome, Safari, Edge, Opera */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+label {
+  display: flex;
+  justify-content: end;
 }
