@@ -6,6 +6,8 @@ import "./OrderForm.css";
 import { ToastContainer, toast } from "react-toastify";
 
 export default function OrderForm() {
+  const [result, setResult] = useState("");
+
   const onSubmit = async (event) => {
     event.preventDefault();
     const formData = new FormData(event.target);
