@@ -8,6 +8,8 @@ import { ToastContainer, toast } from "react-toastify";
 export default function OrderForm() {
   const [result, setResult] = useState("");
 
+  const [isClicked, setIsClicked] = useState(false);
+
   const onSubmit = async (event) => {
     event.preventDefault();
     const formData = new FormData(event.target);
@@ -19,11 +21,10 @@ export default function OrderForm() {
     });
 
     const data = await response.json();
-    // setResult(data.success ? <p style={{}}>Your order has been placed! If you need to make changes to your order please email <a style={{textDecoration: 'underline'}} href="mailto:kimchilykitchen@gmail.com">kimchilykitchen@gmail.com</a></p> : <p>Your order could not be submitted. Please let us know at <a style={{textDecoration: 'underline'}} href="mailto:kimchilykitchen@gmail.com">kimchilykitchen@gmail.com</a></p>);
     setResult(data.success ? orderSuccess : orderFailed);
   };
 
-  const orderSuccess = () =>
+  const orderSuccess = () => {
     toast(
       <p style={{}}>
         Your order has been placed! If you need to make changes to your order
@@ -37,8 +38,9 @@ export default function OrderForm() {
       </p>,
       { toastId: "unique-save-id" },
     );
-
-  const orderFailed = () =>
+    setIsClicked(true);
+  };
+  const orderFailed = () => {
     toast(
       <p style={{}}>
         ERROR: Your order could not be placed. Please let us know at{" "}
@@ -51,7 +53,8 @@ export default function OrderForm() {
       </p>,
       { toastId: "unique-save-id" },
     );
-
+    setIsClicked(true);
+  };
   const [value, setValue] = useState();
 
   const [delivery, setDelivery] = useState(null);
@@ -118,7 +121,7 @@ export default function OrderForm() {
             <input
               type="radio"
               name="delivery"
-              value="yes"
+              value="Delivery"
               checked={delivery === true}
               onChange={() => {
                 setDelivery(true);
@@ -132,7 +135,7 @@ export default function OrderForm() {
             <input
               type="radio"
               name="delivery"
-              value="no"
+              value="Pick up"
               checked={delivery === false}
               onChange={() => {
                 setDelivery(false);
@@ -173,8 +176,12 @@ export default function OrderForm() {
           )}
         </div>
         <div className="buttonContainer">
-          <button type="submit" className="button">
-            Send your order!
+          <button
+            type="submit"
+            className="button"
+            disabled={isClicked}
+          >
+            {isClicked ? "Order sent!" : "Send your order!"}
           </button>
         </div>
       </form>

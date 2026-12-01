@@ -169,7 +169,7 @@ const OrderList = () => {
               <input
                 type="radio"
                 name="drumstick"
-                value="yes"
+                value="Yes"
                 checked={drumstick === true}
                 onChange={() => {
                   setDrumstick(true);
@@ -184,7 +184,7 @@ const OrderList = () => {
               <input
                 type="radio"
                 name="drumstick"
-                value="no"
+                value="No"
                 checked={drumstick === false}
                 onChange={() => {
                   setDrumstick(false);
