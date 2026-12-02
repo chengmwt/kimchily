@@ -41,7 +41,7 @@
   align-items: center;
   background-color: #2f1b12;
   flex: 2; /* Maintain a 2:1 split with image */
-  padding: 0 50px;
+  padding: 50px;
 }
 
 /* Header ----------------------------------------------------------------- */
@@ -70,7 +70,7 @@
 @media only screen and (max-width: 900px) {
   .aboutContainer {
     height: auto;
-    min-height: calc(100vh - 60px);
+    min-height: calc(100vh - 160px);
     flex-direction: column;
   }
 

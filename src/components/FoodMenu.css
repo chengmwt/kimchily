@@ -2,14 +2,14 @@
 
 .foodMenuContainer {
   scroll-margin-top: 60px;
-  min-height: calc(100vh - 60px);
+  min-height: calc(100vh - 160px);
   background-color: #2f1b12;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   row-gap: 10px;
-  padding: 0 50px;
+  padding: 50px 50px;
 }
 
 /* Text style ----------------------------------------------------------------- */

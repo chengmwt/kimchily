@@ -178,7 +178,7 @@ export default function OrderForm() {
         <div className="buttonContainer">
           <button
             type="submit"
-            className="button"
+            className={isClicked ? "clicked" : "notClicked"}
             disabled={isClicked}
           >
             {isClicked ? "Order sent!" : "Send your order!"}

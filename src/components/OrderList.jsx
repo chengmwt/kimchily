@@ -1,39 +1,6 @@
 import React, { useState } from "react";
 import "./OrderList.css";
 
-// function handleSubmit(e) {
-//   // Prevent the browser from reloading the page
-//   e.preventDefault();
-//   console.log(deliveryRequired)
-
-// // Read the form data
-// const form = e.target;
-// const formData = new FormData(form);
-
-// // // Or you can work with it as a plain object:
-// // const formJson = Object.fromEntries(formData);
-// // console.log(formJson);
-
-// // window.location.href = "mailto:muffinccc@gmail.com"
-
-// const OrderForm = {
-//   name: formData.get("name"),
-//   phone: formData.get("phone number"),
-//   address: formData.get("address"),
-//   delivery: formData.get("radioButton"),
-//   originalSmall: formData.get("originalS"),
-//   originalLarge: formData.get("originalL"),
-//   AgedSmall: formData.get("agedS"),
-//   AgedLarge: formData.get("agedL"),
-//   SpicySmall: formData.get("spicyS"),
-//   SpicyLarge: formData.get("spicyL"),
-// };
-
-// console.log(OrderForm);
-
-// window.location.href = "mailto:muffinccc@gmail.com?body=${OrderForm}"
-// }
-
 const OrderList = () => {
   const [regOrgQty, setRegOrgQty] = useState(0);
   const [lgOrgQty, setLgOrgQty] = useState(0);
@@ -42,7 +9,7 @@ const OrderList = () => {
   const [regSpicyQty, setRegSpicyQty] = useState(0);
   const [lgSpicyQty, setLgSpicyQty] = useState(0);
   const [friedRiceQty, setFriedRiceQty] = useState(0);
-  const [drumstick, setDrumstick] = useState(null);
+  const [drumstickQty, setDrumstickQty] = useState(0);
 
   return (
     <div className="orderListContainer">
@@ -148,7 +115,7 @@ const OrderList = () => {
         <div className="orderListKimchiFriedRice">
           {/* Fresh Kimchi */}
           {/* <h3 className="soldOut">Original Kimchi</h3> */}
-          <h3 style={{marginBottom: 5}}>Kimchi Fried Rice</h3>
+          <h3 style={{ marginBottom: 5 }}>Kimchi Fried Rice</h3>
           <div className="orderPrice">
             <h4>
               $13.00
@@ -165,32 +132,11 @@ const OrderList = () => {
           </div>
           <div className="orderPrice">
             <label>
-              <h5>Yes</h5>
               <input
-                type="radio"
-                name="drumstick"
-                value="Yes"
-                checked={drumstick === true}
-                onChange={() => {
-                  setDrumstick(true);
-                  console.log(delivery);
-                }}
-                required
-              />
-            </label>
-
-            <label>
-              <h5>No</h5>
-              <input
-                type="radio"
-                name="drumstick"
-                value="No"
-                checked={drumstick === false}
-                onChange={() => {
-                  setDrumstick(false);
-                  console.log(delivery);
-                }}
-                required
+                type="number"
+                name="Drumstick"
+                placeholder="qty"
+                onChange={(e) => setDrumstickQty(e.target.value)}
               />
             </label>
           </div>

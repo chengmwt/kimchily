@@ -54,10 +54,6 @@
   text-decoration-thickness: 0;
 }
 
-/* .qtyInput {
-  width: 70px;
-  margin-left: 40px;
-} */
 
 
 /* Food List ---------------------------------------------------------------------- */
@@ -65,25 +61,25 @@
 .orderListKimchiFriedRice,
 .orderListKimchiStew {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 2fr 1fr;
 }
 
 
 /* Form qty fields ---------------------------------------------------- */
 
 input {
-  width: 30px;
+  width: 20px;
   margin-left: 5px;
 }
 
-/* Chrome, Safari, Edge, Opera */
+/* Chrome, Safari, Edge, Opera ------ Hide up and down arrows ---------------------*/
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
 
-/* Firefox */
+/* Firefox ----------------- Hide up and down arrows ---------------------*/
 input[type="number"] {
   -moz-appearance: textfield;
   appearance: textfield;
@@ -92,4 +88,10 @@ input[type="number"] {
 label {
   display: flex;
   justify-content: end;
+}
+
+@media (max-width: 480px) {
+  h3, h4 {
+    font-size: 0.9rem;
+  }
 }
