@@ -6,7 +6,7 @@ import { PiMapPinDuotone } from "react-icons/pi";
 import { FiPhone } from "react-icons/fi";
 import { MdMailOutline } from "react-icons/md";
 import { FaCar } from "react-icons/fa6";
-import OrderForm from './OrderForm'
+import OrderForm from "./OrderForm";
 import OrderButton from "./OrderButton";
 
 const Order = () => {
@@ -22,19 +22,6 @@ const Order = () => {
         <OrderForm />
         {/* <OrderButton /> */}
         <div className="serviceAreas">
-          <div className="inlineOrder">
-            {/* <div>
-              <a href={`tel:${phoneNumber}`} title="Phone Number">
-                <FiPhone size="2em" id="phoneIcon" />
-              </a>
-            </div>
-            /* <div>
-              <h5>
-                You can also text or us at (647)210-2789 to place your order
-                (10:00AM to 2:00PM)
-              </h5>
-            </div> */}
-          </div>
           <div id="takeout" className="inlineOrder">
             <div>
               <FaCar

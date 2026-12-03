@@ -15,7 +15,13 @@
 
 .footerNav ul {
   display: flex;
-  justify-content: space-around;
+  justify-content: center;
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+
+.footerNav li {
+  margin-right: 20px;
 }
 
 .footerNav a {
@@ -24,8 +30,3 @@
 
 
 
-@media only screen and (max-width: 900px) {
-  .footerNav {
-    width: 80%;
-  }
-}

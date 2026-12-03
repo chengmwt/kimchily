@@ -26,7 +26,7 @@ export default function OrderForm() {
 
   const orderSuccess = () => {
     toast(
-      <p style={{}}>
+      <p>
         Your order has been placed! If you need to make changes to your order
         please email{" "}
         <a
@@ -42,7 +42,7 @@ export default function OrderForm() {
   };
   const orderFailed = () => {
     toast(
-      <p style={{}}>
+      <p>
         ERROR: Your order could not be placed. Please let us know at{" "}
         <a
           style={{ textDecoration: "underline" }}
@@ -152,22 +152,27 @@ export default function OrderForm() {
                 <div id="addressFields">
                   <input
                     type="text"
-                    name="addressLine1"
+                    name="Address"
                     autoComplete="address-line1"
-                    placeholder="Street address"
+                    placeholder="Street address (required)"
                     required
                   />
                   <input
                     type="text"
-                    name="addressLine2"
+                    name="Unit Number"
                     autoComplete="address-line2"
                     placeholder="Apartment, suite, etc. (optional)"
                   />
+                </div>
+              </label>
+              <label className="contactFields">
+                <h4>City</h4>
+                <div id="addressFields">
                   <input
                     type="text"
-                    name="city"
+                    name="City"
                     autoComplete="address-level2"
-                    placeholder="City"
+                    placeholder="(required)"
                     required
                   />
                 </div>

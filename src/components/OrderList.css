@@ -46,15 +46,13 @@
   border-bottom: 2px solid #921406;
 }
 
-.soldOut::after{
+.soldOut::after {
   content: " (sold out)";
   color: red;
   display: inline-block;
   text-decoration-line: unset;
   text-decoration-thickness: 0;
 }
-
-
 
 /* Food List ---------------------------------------------------------------------- */
 
@@ -64,12 +62,18 @@
   grid-template-columns: 2fr 1fr;
 }
 
+.orderListKimchiFriedRice h3 {
+  margin-bottom: 5px;
+}
 
 /* Form qty fields ---------------------------------------------------- */
 
 input {
   width: 20px;
-  margin-left: 5px;
+  margin-left: 4px;
+  border-color: #92140660;
+
+  border-radius: 5px;
 }
 
 /* Chrome, Safari, Edge, Opera ------ Hide up and down arrows ---------------------*/
@@ -91,7 +95,7 @@ label {
 }
 
 @media (max-width: 480px) {
-  h3, h4 {
-    font-size: 0.9rem;
+  .orderListKimchiFriedRice h3 {
+    margin-bottom: 10px;
   }
 }

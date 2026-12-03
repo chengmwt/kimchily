@@ -115,7 +115,7 @@ const OrderList = () => {
         <div className="orderListKimchiFriedRice">
           {/* Fresh Kimchi */}
           {/* <h3 className="soldOut">Original Kimchi</h3> */}
-          <h3 style={{ marginBottom: 5 }}>Kimchi Fried Rice</h3>
+          <h3>Kimchi Fried Rice</h3>
           <div className="orderPrice">
             <h4>
               $13.00

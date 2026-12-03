@@ -1,12 +1,15 @@
 .contactFields {
   display: flex;
-  justify-content: space-between;
+  /* justify-content: space-between; */
+  flex-direction: column;
   margin-bottom: 5px;
 }
 
 .contactFields input {
-  width: 50%;
+  width: auto;
+  margin-left: 0;
 }
+
 
 #deliveryRadio {
   display: flex;
@@ -34,11 +37,6 @@
 
 button {
   margin: 10px 20px;
-  padding: 15px 32px;
-  text-align: center;
-  text-decoration: none;
-  font-size: 1.5rem;
-  border-radius: 10px;
 }
 
 .notClicked:hover {
@@ -59,11 +57,3 @@ button {
   opacity: 50%;
 }
 
-@media (max-width: 480px) {
-  .notClicked {
-    font-size: 0.9rem;
-  }
-  .clicked {
-    font-size: 0.9rem;
-  }
-}
