@@ -57,7 +57,7 @@
   text-decoration: none;
 }
 
-#phoneIcon {
+#emailIcon {
   vertical-align: bottom;
 }
 
@@ -70,6 +70,7 @@
   flex-wrap: wrap;
   width: 100%;
 }
+
 
 .phoneWrapper {
   border: 1px solid #f4e1bd;

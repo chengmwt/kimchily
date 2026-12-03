@@ -3,7 +3,6 @@ import "./Contact.css";
 import facebookIcon from "../constants/facebook_96.png";
 import instagramIcon from "../constants/instagram_96.png";
 import youtubeIcon from "../constants/youtube_96.png";
-import { FiPhone } from "react-icons/fi";
 import { MdMailOutline } from "react-icons/md";
 
 const Contact = () => {
@@ -21,39 +20,16 @@ const Contact = () => {
             <h1>Contact us</h1>
           </div>
 
-          {/* Old style phone and email ------------------------------------------------------------- */}
-          {/* <div className="phoneAndEmail">
-            <div className="phone">
-              <h4>Phone </h4>
-              <a href={`tel:${phoneNumber}`} title="Phone Number">
-                
-                <PiPhoneDuotone size="1.5em" id="phoneIcon"/>(647)210-2789
-              </a>
-            </div>
-            <div className="email">
-              <h4 className="email">Email </h4>
-              <a href={`mailto:${email}`}>kimchilykitchen@gmail.com</a>
-            </div>
-          </div> */}
-
           {/* New style phone and email ---------------------------------------------------------------- */}
 
           <div className="phoneEmailWrapper">
-            {/* <div className="phoneWrapper">
-              <a href={`tel:${phoneNumber}`} title="Phone Number">
-                <FiPhone size="3em" id="phoneIcon" />
-              </a>
-              <h4>Phone Number</h4>
-              <h5>(647)210-2789</h5>
-            </div> */}
-
-            <div className="emailWrapper">
-              <a href={`mailto:${email}`}>
-                <MdMailOutline size="3em" id="phoneIcon" />
-              </a>
-              <h4>Email Us</h4>
-              <h5>kimchilykitchen@gmail.com</h5>
-            </div>
+            <a href={`mailto:${email}`}>
+              <div className="emailWrapper">
+                <MdMailOutline size="3em" id="emailIcon" />
+                <h4>Email Us</h4>
+                <h5>kimchilykitchen@gmail.com</h5>
+              </div>
+            </a>
           </div>
 
           {/* Social media -------------------------------------------------------------------------- */}
@@ -80,20 +56,13 @@ const Contact = () => {
             </div>
           </div>
 
-          {/* Google Map ------------------------------------------------------------------------------- */}
+          {/* Google Maps ------------------------------------------------------------------------------- */}
         </div>
 
         {/* Hours of operation */}
         <div className="hoursAndLocation">
           <div className="hours" id="hours">
             <h4>Mon - Sun: 9:00AM - 7:00PM </h4>
-            {/* <h4>Mon: 7:00AM - 4:00PM </h4>
-            <h4>Tue: 7:00AM - 4:00PM </h4>
-            <h4>Wed: 7:00AM - 4:00PM </h4>
-            <h4>Thu: 7:00AM - 4:00PM </h4>
-            <h4>Fri: 7:00AM - 4:00PM </h4> */}
-            {/* <h4>Sat: 7:00AM - 11:00AM </h4>
-            <h4>Sun: Closed</h4> */}
             <h4>Hours may vary on holidays</h4>
           </div>
 
