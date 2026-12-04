@@ -13,7 +13,6 @@
   margin-left: 0;
 }
 
-
 #deliveryRadio {
   display: flex;
   margin-top: 20px;
@@ -37,15 +36,6 @@
   flex-direction: column;
   justify-content: center;
   align-items: start;
-}
-
-.etransferLabel {
-  display: flex;
-  align-items: flex-start;
-}
-
-.etransferLabel h4 {
-  width: 220px;
 }
 
 #addressFields {
@@ -88,3 +78,13 @@ button {
   opacity: 50%;
 }
 
+@media (max-width: 480px) {
+  .etransferLabel {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .etransferLabel h4 {
+    max-width: 220px;
+  }
+}
