@@ -70,7 +70,7 @@
 @media only screen and (max-width: 900px) {
   .aboutContainer {
     height: auto;
-    min-height: calc(100vh - 160px);
+    min-height: calc(100vh - 60px);
     flex-direction: column;
   }
 
@@ -80,5 +80,9 @@
 
   .aboutWrapper {
       padding: 50px 40px;
+  }
+
+  .aboutMessage {
+    max-width: 500px;
   }
 }

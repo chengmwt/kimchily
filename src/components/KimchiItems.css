@@ -48,4 +48,8 @@
     margin-bottom: 0;
   }
 
+  .kimchiMenuGrid li {
+    margin: 0;
+  }
+
 }

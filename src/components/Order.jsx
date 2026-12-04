@@ -22,39 +22,6 @@ const Order = () => {
         <OrderForm />
         {/* <OrderButton /> */}
         <div className="serviceAreas">
-          <div id="takeout" className="inlineOrder">
-            <div>
-              <FaCar
-                color="white"
-                size="1.5em"
-                style={{ marginRight: "6px" }}
-              />
-            </div>
-
-            {/* <div>
-              <h5>Curbside pickup available during business hours</h5>
-            </div>
-          </div>
-          <div>
-            <h5>
-              Same day delivery between 6PM to 7PM. <br /> */}
-            <h5>
-              Delivery charge of $3 to Newcastle, Bowmanville, and Orono. Free
-              delivery on orders of $35 or more.
-            </h5>
-          </div>
-          <div id="takeout" className="inlineOrder">
-            <h5>
-              <a href="#hours">
-                <PiMapPinDuotone
-                  color="white"
-                  size="2em"
-                  style={{ marginRight: "3px" }}
-                />
-                Pick up available by appointment only
-              </a>
-            </h5>
-          </div>
           <div id="catering" className="catering">
             <div>
               <h5>

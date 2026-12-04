@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./OrderList.css";
 
-const OrderList = () => {
+const OrderList = ({ delivery, getTotal }) => {
   const [regOrgQty, setRegOrgQty] = useState(0);
   const [lgOrgQty, setLgOrgQty] = useState(0);
   const [regAgedQty, setRegAgedQty] = useState(0);
@@ -11,6 +11,31 @@ const OrderList = () => {
   const [friedRiceQty, setFriedRiceQty] = useState(0);
   const [drumstickQty, setDrumstickQty] = useState(0);
 
+  const regOrgPrice = 12;
+  const lgOrgPrice = 16;
+  const regAgedPrice = 13;
+  const lgAgedPrice = 17;
+  const regSpicyPrice = 13;
+  const lgSpicyPrice = 17;
+  const friedRicePrice = 13;
+  const drumstickPrice = 2;
+
+  const subtotal =
+    regOrgPrice * regOrgQty +
+    lgOrgPrice * lgOrgQty +
+    regAgedPrice * regAgedQty +
+    lgAgedPrice * lgAgedQty +
+    regSpicyPrice * regSpicyQty +
+    lgSpicyPrice * lgSpicyQty +
+    friedRicePrice * friedRiceQty +
+    drumstickPrice * drumstickQty;
+
+  const deliveryFee = subtotal >= 35 ? 0 : delivery ? 3 : 0;
+
+  const total = subtotal + deliveryFee;
+
+  useEffect(() => getTotal(total), [subtotal, deliveryFee]);
+
   return (
     <div className="orderListContainer">
       {/* Kimchi Order List -------------------------------------------------- */}
@@ -18,32 +43,40 @@ const OrderList = () => {
         <div className="kimchiOrderListHeader">
           <h3>Style</h3>
           <div className="orderSize">
-            {/* 400g container */}
+            {/* 500g container */}
             <h3>Regular (500g)</h3>
           </div>
           <div className="orderSize">
-            {/* 600g container */}
+            {/* 700g container */}
             <h3>Large (700g)</h3>
           </div>
         </div>
         <div className="orderListFresh">
           {/* Fresh Kimchi */}
           {/* <h3 className="soldOut">Original Kimchi</h3> */}
-          <h3>Original Kimchi</h3>
+          <h4>Original Kimchi</h4>
           <div className="orderPrice">
             <h4>
-              $12.00
+              {Intl.NumberFormat("en-CA", {
+                style: "currency",
+                currency: "CAD",
+              }).format(regOrgPrice)}
               <input
                 type="number"
                 name="Original Kimchi (reg)"
                 placeholder="qty"
-                onChange={(e) => setRegOrgQty(e.target.value)}
+                onChange={(e) => {
+                  setRegOrgQty(e.target.value);
+                }}
               />
             </h4>
           </div>
           <div className="orderPrice">
             <h4>
-              $16.00
+              {Intl.NumberFormat("en-CA", {
+                style: "currency",
+                currency: "CAD",
+              }).format(lgOrgPrice)}
               <input
                 type="number"
                 name="Original Kimchi (lg)"
@@ -55,11 +88,14 @@ const OrderList = () => {
         </div>
         <div className="orderListAged">
           {/* <h3 className="soldOut">Aged Kimchi</h3> */}
-          <h3>Aged Kimchi</h3>
+          <h4>Aged Kimchi</h4>
           {/* Aged Kimchi */}
           <div className="orderPrice">
             <h4>
-              $13.00
+              {Intl.NumberFormat("en-CA", {
+                style: "currency",
+                currency: "CAD",
+              }).format(regAgedPrice)}
               <input
                 type="number"
                 name="Aged Kimchi (reg)"
@@ -70,7 +106,10 @@ const OrderList = () => {
           </div>
           <div className="orderPrice">
             <h4>
-              $17.00
+              {Intl.NumberFormat("en-CA", {
+                style: "currency",
+                currency: "CAD",
+              }).format(lgAgedPrice)}
               <input
                 type="number"
                 name="Aged Kimchi (lg)"
@@ -82,11 +121,14 @@ const OrderList = () => {
         </div>
         <div className="orderListSpicy">
           {/* <h3 className="soldOut">Extra Spicy Kimchi</h3> */}
-          <h3>Extra Spicy Kimchi</h3>
+          <h4>Extra Spicy Kimchi</h4>
           {/* Spicy Kimchi */}
           <div className="orderPrice">
             <h4>
-              $13.00
+              {Intl.NumberFormat("en-CA", {
+                style: "currency",
+                currency: "CAD",
+              }).format(regSpicyPrice)}
               <input
                 type="number"
                 name="Extra Spicy Kimchi (reg)"
@@ -97,7 +139,10 @@ const OrderList = () => {
           </div>
           <div className="orderPrice">
             <h4>
-              $17.00
+              {Intl.NumberFormat("en-CA", {
+                style: "currency",
+                currency: "CAD",
+              }).format(lgSpicyPrice)}
               <input
                 type="number"
                 name="Extra Spicy Kimchi (lg)"
@@ -115,10 +160,13 @@ const OrderList = () => {
         <div className="orderListKimchiFriedRice">
           {/* Fresh Kimchi */}
           {/* <h3 className="soldOut">Original Kimchi</h3> */}
-          <h3>Kimchi Fried Rice</h3>
+          <h4>Kimchi Fried Rice</h4>
           <div className="orderPrice">
             <h4>
-              $13.00
+              {Intl.NumberFormat("en-CA", {
+                style: "currency",
+                currency: "CAD",
+              }).format(friedRicePrice)}
               <input
                 type="number"
                 name="Kimchi Fried Rice"
@@ -128,7 +176,14 @@ const OrderList = () => {
             </h4>
           </div>
           <div>
-            <h4>(+ drumstick for $2.00)</h4>
+            <h4>
+              (+ drumstick for{" "}
+              {Intl.NumberFormat("en-CA", {
+                style: "currency",
+                currency: "CAD",
+              }).format(drumstickPrice)}
+              )
+            </h4>
           </div>
           <div className="orderPrice">
             <label>
@@ -144,9 +199,32 @@ const OrderList = () => {
         {/* <div className="orderListKimchiStew">
           <h3>Spicy Kimchi Chicken Stew</h3>
           <div className="orderPrice">
-            <h4>$16.00 (+steamed rice for $1.00)</h4>
+          <h4>$16.00 (+steamed rice for $1.00)</h4>
           </div>
-        </div> */}
+          </div> */}
+      </div>
+      <div className="totalPriceContainer">
+        <p>Subtotal:</p>
+        <p>
+          {Intl.NumberFormat("en-CA", {
+            style: "currency",
+            currency: "CAD",
+          }).format(subtotal)}
+        </p>
+        <p style={{ opacity: "65%" }}>Delivery:</p>
+        <p style={{ opacity: "65%" }}>
+          {Intl.NumberFormat("en-CA", {
+            style: "currency",
+            currency: "CAD",
+          }).format(deliveryFee)}
+        </p>
+        <p>Total:</p>
+        <p>
+          {Intl.NumberFormat("en-CA", {
+            style: "currency",
+            currency: "CAD",
+          }).format(subtotal + deliveryFee)}
+        </p>
       </div>
     </div>
   );

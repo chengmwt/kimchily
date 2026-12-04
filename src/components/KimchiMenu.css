@@ -16,7 +16,6 @@
 
 .kimchiMenuContainer * {
   color: #f4e1bd; /* All text yellow */
-  margin-top: 0;
 }
 
 /* Header ----------------------------------------------------------------- */
@@ -48,8 +47,9 @@
   
   .kimchiMenuContainer {
     height: auto;
-    min-height: calc(100vh - 60px);
-    padding: 50px 40px;
+    min-height: calc(100vh - 260px);
+    padding: 100px 40px;
   }
+
 
 }

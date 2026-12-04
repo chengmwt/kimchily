@@ -1,6 +1,9 @@
+.orderFormContainer {
+  max-width: 487.383px;
+}
+
 .contactFields {
   display: flex;
-  /* justify-content: space-between; */
   flex-direction: column;
   margin-bottom: 5px;
 }
@@ -15,6 +18,30 @@
   display: flex;
   margin-top: 20px;
   margin-bottom: 10px;
+}
+
+#deliveryRadio label {
+  margin-right: 10px;
+}
+
+#deliveryRadio h4 {
+  margin: 0;
+}
+
+.paymentContainer {
+  margin-top: 20px;
+}
+
+#paymentRadio {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+}
+
+.etransferLabel {
+  display: flex;
+  align-items: flex-start;
 }
 
 #addressFields {

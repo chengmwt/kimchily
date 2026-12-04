@@ -26,16 +26,22 @@ export default function OrderForm() {
 
   const orderSuccess = () => {
     toast(
-      <p>
-        Your order has been placed! If you need to make changes to your order
-        please email{" "}
-        <a
-          style={{ textDecoration: "underline" }}
-          href="mailto:kimchilykitchen@gmail.com"
-        >
-          kimchilykitchen@gmail.com
-        </a>
-      </p>,
+      <div>
+        <p>
+          Your order has been placed! We will reach out shortly to confirm your
+          order.{" "}
+        </p>
+        <br />
+        <p>
+          If you need to make changes to your order please email{" "}
+          <a
+            style={{ textDecoration: "underline" }}
+            href="mailto:kimchilykitchen@gmail.com"
+          >
+            kimchilykitchen@gmail.com
+          </a>
+        </p>
+      </div>,
       { toastId: "unique-save-id" },
     );
     setIsClicked(true);
@@ -59,8 +65,15 @@ export default function OrderForm() {
 
   const [delivery, setDelivery] = useState(null);
 
+  const [payment, setPayment] = useState("");
+
+  const [total, setTotal] = useState(0);
+  const getTotal = (total) => {
+    setTotal(total);
+  };
+
   return (
-    <div>
+    <div className="orderFormContainer">
       <ToastContainer
         position="top-center"
         autoClose={false}
@@ -80,7 +93,7 @@ export default function OrderForm() {
           justifyContent: "space-between",
         }}
       >
-        <OrderList />
+        <OrderList delivery={delivery} getTotal={getTotal} />
 
         <div>
           <label className="contactFields">
@@ -117,33 +130,42 @@ export default function OrderForm() {
 
         <div id="deliveryRadio">
           <label>
-            <h4>Delivery</h4>
             <input
               type="radio"
               name="delivery"
               value="Delivery"
-              checked={delivery === true}
               onChange={() => {
                 setDelivery(true);
               }}
               required
             />
+            <h4>Delivery</h4>
           </label>
 
           <label>
-            <h4>Pick up</h4>
             <input
               type="radio"
               name="delivery"
               value="Pick up"
-              checked={delivery === false}
               onChange={() => {
                 setDelivery(false);
               }}
               required
             />
+            <h4>Pick up</h4>
           </label>
         </div>
+        {delivery ? (
+          <div id="takeout" className="freeDelivery">
+            <h5>
+              Free delivery to Newcastle, Bowmanville, Orono, and Newtonville on
+              orders $35 or more.
+            </h5>
+          </div>
+        ) : (
+          ""
+        )}
+
         <div>
           {delivery && (
             <div>
@@ -180,15 +202,54 @@ export default function OrderForm() {
             </div>
           )}
         </div>
+
+        <div className="paymentContainer">
+          <div id="paymentRadio">
+            <label>
+              <input
+                type="radio"
+                name="payment"
+                value="Cash"
+                onChange={() => {
+                  setPayment("Cash");
+                }}
+                required
+              />
+              <h4>Cash</h4>
+            </label>
+
+            <label className="etransferLabel">
+              <input
+                type="radio"
+                name="payment"
+                value="E-transfer"
+                onChange={() => {
+                  setPayment("E-transfer");
+                }}
+                required
+              />
+              <h4>E-transfer (kimchilykitchen@gmail.com)</h4>
+            </label>
+          </div>
+        </div>
+
         <div className="buttonContainer">
           <button
             type="submit"
             className={isClicked ? "clicked" : "notClicked"}
             disabled={isClicked}
           >
-            {isClicked ? "Order sent!" : "Send your order!"}
+            {isClicked ? "Order sent!" : "Send order"}
           </button>
         </div>
+        <input
+          type="hidden"
+          name="Total"
+          value={Intl.NumberFormat("en-CA", {
+            style: "currency",
+            currency: "CAD",
+          }).format(total)}
+        />
       </form>
     </div>
   );

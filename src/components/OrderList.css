@@ -4,7 +4,7 @@
   display: grid;
   /* grid-template-rows: 1.3fr 1fr 1fr 1fr; */
   row-gap: 10px;
-  margin-bottom: 30px;
+  margin-bottom: 20px;
   /* padding: 0 50px; */
 }
 
@@ -13,6 +13,7 @@
 .kimchiOrderListHeader {
   display: grid;
   grid-template-columns: 1.7fr 1.3fr 1.3fr;
+  margin-bottom: 20px;
 }
 
 /* Kimchi Body --------------------------------------------------------------------- */
@@ -24,8 +25,8 @@
   grid-template-columns: 1.7fr 1.3fr 1.3fr;
 }
 
-.orderContainer h3 {
-  margin-bottom: 20px;
+.kimchiOrderList h4 {
+  margin-bottom: 10px;
 }
 
 .orderPrice {
@@ -44,6 +45,7 @@
 
 .kimchiOrderList {
   border-bottom: 2px solid #921406;
+  padding-bottom: 10px;
 }
 
 .soldOut::after {
@@ -62,8 +64,29 @@
   grid-template-columns: 2fr 1fr;
 }
 
-.orderListKimchiFriedRice h3 {
+.foodOrderList h4 {
+  margin-bottom: 10px;
+}
+
+.orderListKimchiFriedRice h4 {
   margin-bottom: 5px;
+}
+
+.foodOrderList {
+  border-bottom: 2px solid #921406;
+  padding-bottom: 15px;
+}
+
+
+/* Total price ---------------------------------------------------------- */
+
+
+.totalPriceContainer {
+  display: grid;
+  grid-template-rows: 1fr 1fr 1.5fr;
+  grid-template-columns: 4fr 1fr;
+  justify-items: end;
+  align-items: end;
 }
 
 /* Form qty fields ---------------------------------------------------- */
@@ -95,7 +118,7 @@ label {
 }
 
 @media (max-width: 480px) {
-  .orderListKimchiFriedRice h3 {
+  .orderListKimchiFriedRice h4 {
     margin-bottom: 10px;
   }
 }

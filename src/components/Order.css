@@ -46,12 +46,17 @@
   align-items: center;
 } */
 
-.inlineOrder {
+.freeDelivery {
   display: flex;
-  margin-left: -26.5667px;
-  padding-top: 20px;
   justify-content: flex-start;
   align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.freeDelivery h5 {
+  font-style: italic;
+  opacity: 60%;
 }
 
 .catering {
@@ -117,12 +122,12 @@
 @media only screen and (max-width: 900px) {
   .orderContainer {
     height: auto;
-    min-height: calc(100vh - 60px);
+    min-height: calc(100vh - 260px);
     flex-direction: column;
   }
 
   .orderWrapper {
-    padding: 50px 40px;
+    padding: 100px 40px;
     /* padding-bottom: 20px; */
   }
 

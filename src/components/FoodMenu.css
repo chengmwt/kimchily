@@ -9,7 +9,7 @@
   justify-content: center;
   align-items: center;
   row-gap: 10px;
-  padding: 50px 50px;
+  padding: 50px;
 }
 
 /* Text style ----------------------------------------------------------------- */
@@ -48,8 +48,8 @@
   
   .foodMenuContainer {
     height: auto;
-    min-height: calc(100vh - 60px);
-    padding: 50px 40px;
+    min-height: calc(100vh - 260px);
+    padding: 100px 40px;
   }
 
 }
