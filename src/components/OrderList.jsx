@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import "./OrderList.css";
 
 const OrderList = ({ delivery, getTotal }) => {
+  // Set qty for food items -------------------------------------------------------------
   const [regOrgQty, setRegOrgQty] = useState(0);
   const [lgOrgQty, setLgOrgQty] = useState(0);
   const [regAgedQty, setRegAgedQty] = useState(0);
@@ -11,6 +12,7 @@ const OrderList = ({ delivery, getTotal }) => {
   const [friedRiceQty, setFriedRiceQty] = useState(0);
   const [drumstickQty, setDrumstickQty] = useState(0);
 
+  // Set price for food items -------------------------------------------------------------
   const regOrgPrice = 12;
   const lgOrgPrice = 16;
   const regAgedPrice = 13;
@@ -20,6 +22,7 @@ const OrderList = ({ delivery, getTotal }) => {
   const friedRicePrice = 13;
   const drumstickPrice = 2;
 
+  // Calculate subtotal ------------------------------------------------------------------------
   const subtotal =
     regOrgPrice * regOrgQty +
     lgOrgPrice * lgOrgQty +
@@ -30,31 +33,45 @@ const OrderList = ({ delivery, getTotal }) => {
     friedRicePrice * friedRiceQty +
     drumstickPrice * drumstickQty;
 
+  // Set delivery fee based on subtotal -----------------------------------------------------------------
   const deliveryFee = subtotal >= 35 ? 0 : delivery ? 3 : 0;
 
+  // Calculate total -------------------------------------------------------------------------------
   const total = subtotal + deliveryFee;
 
-  useEffect(() => getTotal(total), [subtotal, deliveryFee]);
+  // Pass total to Order Form component total changes ------------------------------------------------
+  useEffect(() => getTotal(total), [total]);
+
+  // Set drumstick qty to 0 if fried rice is 0 ---------------------------------------------------
+  useEffect(() => {
+    friedRiceQty == 0 && setDrumstickQty(0);
+  }, [friedRiceQty]);
 
   return (
+    // Container for order list -------------------------------------------------
     <div className="orderListContainer">
       {/* Kimchi Order List -------------------------------------------------- */}
       <div className="kimchiOrderList">
+        {/* Kimchi order list header ------------------------------------------------------------ */}
         <div className="kimchiOrderListHeader">
           <h3>Style</h3>
           <div className="orderSize">
-            {/* 500g container */}
+            {/* 500g container header --------------------------------------------- */}
             <h3>Regular (500g)</h3>
           </div>
           <div className="orderSize">
-            {/* 700g container */}
+            {/* 700g container header --------------------------------------------- */}
             <h3>Large (700g)</h3>
           </div>
         </div>
+
+        {/* Kimchi order list items ------------------------------------------------------ */}
+        {/* Original Kimchi ---------------------------------------------------------------*/}
         <div className="orderListFresh">
-          {/* Fresh Kimchi */}
-          {/* <h3 className="soldOut">Original Kimchi</h3> */}
+          {/* <h4 className="soldOut">Original Kimchi</h4> */}
           <h4>Original Kimchi</h4>
+
+          {/* Regular size ------------------------------------------------------------------ */}
           <div className="orderPrice">
             <h4>
               {Intl.NumberFormat("en-CA", {
@@ -65,12 +82,14 @@ const OrderList = ({ delivery, getTotal }) => {
                 type="number"
                 name="Original Kimchi (reg)"
                 placeholder="qty"
+                // disabled
                 onChange={(e) => {
                   setRegOrgQty(e.target.value);
                 }}
               />
             </h4>
           </div>
+          {/* Large size ------------------------------------------------------------------ */}
           <div className="orderPrice">
             <h4>
               {Intl.NumberFormat("en-CA", {
@@ -81,15 +100,18 @@ const OrderList = ({ delivery, getTotal }) => {
                 type="number"
                 name="Original Kimchi (lg)"
                 placeholder="qty"
+                // disabled
                 onChange={(e) => setLgOrgQty(e.target.value)}
               />
             </h4>
           </div>
         </div>
+
+        {/* Aged Kimchi ---------------------------------------------------------------*/}
         <div className="orderListAged">
-          {/* <h3 className="soldOut">Aged Kimchi</h3> */}
+          {/* <h4 className="soldOut">Aged Kimchi</h4> */}
           <h4>Aged Kimchi</h4>
-          {/* Aged Kimchi */}
+          {/* Regular size ------------------------------------------------------------------ */}
           <div className="orderPrice">
             <h4>
               {Intl.NumberFormat("en-CA", {
@@ -100,10 +122,12 @@ const OrderList = ({ delivery, getTotal }) => {
                 type="number"
                 name="Aged Kimchi (reg)"
                 placeholder="qty"
+                // disabled
                 onChange={(e) => setRegAgedQty(e.target.value)}
               />
             </h4>
           </div>
+          {/* Large size ------------------------------------------------------------------ */}
           <div className="orderPrice">
             <h4>
               {Intl.NumberFormat("en-CA", {
@@ -114,15 +138,19 @@ const OrderList = ({ delivery, getTotal }) => {
                 type="number"
                 name="Aged Kimchi (lg)"
                 placeholder="qty"
+                // disabled
                 onChange={(e) => setLgAgedQty(e.target.value)}
               />
             </h4>
           </div>
         </div>
+
+        {/* Extra Spicy Kimchi ---------------------------------------------------------------*/}
         <div className="orderListSpicy">
-          {/* <h3 className="soldOut">Extra Spicy Kimchi</h3> */}
+          {/* <h4 className="soldOut">Extra Spicy Kimchi</h4> */}
           <h4>Extra Spicy Kimchi</h4>
-          {/* Spicy Kimchi */}
+
+          {/* Regular size ------------------------------------------------------------------ */}
           <div className="orderPrice">
             <h4>
               {Intl.NumberFormat("en-CA", {
@@ -133,10 +161,12 @@ const OrderList = ({ delivery, getTotal }) => {
                 type="number"
                 name="Extra Spicy Kimchi (reg)"
                 placeholder="qty"
+                // disabled
                 onChange={(e) => setRegSpicyQty(e.target.value)}
               />
             </h4>
           </div>
+          {/* Large size ------------------------------------------------------------------ */}
           <div className="orderPrice">
             <h4>
               {Intl.NumberFormat("en-CA", {
@@ -147,6 +177,7 @@ const OrderList = ({ delivery, getTotal }) => {
                 type="number"
                 name="Extra Spicy Kimchi (lg)"
                 placeholder="qty"
+                // disabled
                 onChange={(e) => setLgSpicyQty(e.target.value)}
               />
             </h4>
@@ -157,9 +188,9 @@ const OrderList = ({ delivery, getTotal }) => {
       {/* Food Order List -------------------------------------------------- */}
 
       <div className="foodOrderList">
+        {/* Kimchi fried rice ------------------------------------------------------------- */}
         <div className="orderListKimchiFriedRice">
-          {/* Fresh Kimchi */}
-          {/* <h3 className="soldOut">Original Kimchi</h3> */}
+          {/* <h4 className="soldOut">Kimchi Fried Rice</h4> */}
           <h4>Kimchi Fried Rice</h4>
           <div className="orderPrice">
             <h4>
@@ -171,31 +202,35 @@ const OrderList = ({ delivery, getTotal }) => {
                 type="number"
                 name="Kimchi Fried Rice"
                 placeholder="qty"
-                onChange={(e) => setFriedRiceQty(e.target.value)}
+                // disabled
+                onChange={(e) => {
+                  setFriedRiceQty(e.target.value);
+                }}
               />
             </h4>
           </div>
-          <div>
+
+          {/* Drumstick (only available when kimchi fried rice qty is 1 or more) --------------------- */}
+          <h4>(add soy-garlic drumstick)</h4>
+          {/* <h4 className="soldOut">Kimchi Fried Rice</h4> */}
+          <div className="orderPrice">
             <h4>
-              (+ drumstick for{" "}
               {Intl.NumberFormat("en-CA", {
                 style: "currency",
                 currency: "CAD",
               }).format(drumstickPrice)}
-              )
-            </h4>
-          </div>
-          <div className="orderPrice">
-            <label>
               <input
                 type="number"
                 name="Drumstick"
                 placeholder="qty"
+                value={drumstickQty == 0 ? "qty" : drumstickQty}
                 onChange={(e) => setDrumstickQty(e.target.value)}
+                disabled={friedRiceQty == 0 ? true : false}
               />
-            </label>
+            </h4>
           </div>
         </div>
+
         {/* <div className="orderListKimchiStew">
           <h3>Spicy Kimchi Chicken Stew</h3>
           <div className="orderPrice">
@@ -203,6 +238,8 @@ const OrderList = ({ delivery, getTotal }) => {
           </div>
           </div> */}
       </div>
+
+      {/* Checkout subtotal, delivery, and total ------------------------------------------------- */}
       <div className="totalPriceContainer">
         <p>Subtotal:</p>
         <p>

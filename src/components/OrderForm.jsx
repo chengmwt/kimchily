@@ -1,14 +1,13 @@
 import { useState } from "react";
 import "react-phone-number-input/style.css";
+import "./OrderForm.css";
 import PhoneInput from "react-phone-number-input/input";
 import OrderList from "./OrderList";
-import "./OrderForm.css";
 import { ToastContainer, toast } from "react-toastify";
 
 export default function OrderForm() {
+  // Sending form to email to web3form -------------------------------------------------
   const [result, setResult] = useState("");
-
-  const [isClicked, setIsClicked] = useState(false);
 
   const onSubmit = async (event) => {
     event.preventDefault();
@@ -24,6 +23,7 @@ export default function OrderForm() {
     setResult(data.success ? orderSuccess : orderFailed);
   };
 
+  // Toastify success and failed messages -------------------------------------------
   const orderSuccess = () => {
     toast(
       <div>
@@ -61,30 +61,29 @@ export default function OrderForm() {
     );
     setIsClicked(true);
   };
-  const [value, setValue] = useState();
 
+  // Set disabled state for order button after pressing once ---------------------------
+  const [isClicked, setIsClicked] = useState(false);
+
+  // Set phone number for PhoneInput component ---------------------------------------
+  const [phoneNumber, setPhoneNumber] = useState();
+
+  // Set delivery or pickup ------------------------------------------------------------
   const [delivery, setDelivery] = useState(null);
 
+  // Set cash or e-transfer ---------------------------------------------------------
   const [payment, setPayment] = useState("");
 
+  // Calculate checkout total -------------------------------------------------------
   const [total, setTotal] = useState(0);
   const getTotal = (total) => {
     setTotal(total);
   };
 
   return (
+    // Container for order form ---------------------------------------------------
     <div className="orderFormContainer">
-      <ToastContainer
-        position="top-center"
-        autoClose={false}
-        newestOnTop={false}
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable={false}
-        theme="light"
-      />
-
+      {/* Order form ----------------------------------------------------------- */}
       <form
         onSubmit={onSubmit}
         style={{
@@ -93,9 +92,12 @@ export default function OrderForm() {
           justifyContent: "space-between",
         }}
       >
+        {/* Order list component (passing delivery state and retreiving checkout total from component) --- */}
         <OrderList delivery={delivery} getTotal={getTotal} />
 
-        <div>
+        {/* Contact Info --------------------------------------------------------------------------- */}
+        {/* Name --------------------------------------------------------------- */}
+        <div className="contactInfo">
           <label className="contactFields">
             <h4>Name</h4>
 
@@ -107,6 +109,7 @@ export default function OrderForm() {
             />
           </label>
 
+          {/* Phone number ----------------------------------------------------- */}
           <label className="contactFields">
             <h4>Phone Number</h4>
 
@@ -114,11 +117,12 @@ export default function OrderForm() {
               country="CA"
               name="Phone Number"
               placeholder="(required)"
-              value={value}
-              onChange={setValue}
+              value={phoneNumber}
+              onChange={setPhoneNumber}
             />
           </label>
 
+          {/* Email ----------------------------------------------------------- */}
           <label className="contactFields">
             <h4>Email</h4>
 
@@ -132,8 +136,9 @@ export default function OrderForm() {
           </label>
         </div>
 
-        <br />
+        {/* Delivery Info --------------------------------------------------------------------------- */}
 
+        {/* Pick up or delivery ----------------------------------- */}
         <div id="deliveryRadio">
           <label>
             <input
@@ -172,6 +177,7 @@ export default function OrderForm() {
           ""
         )}
 
+        {/* Address (only displayed if delivery is selected) -------------------------------------------- */}
         <div>
           {delivery && (
             <div>
@@ -209,6 +215,7 @@ export default function OrderForm() {
           )}
         </div>
 
+        {/* Payment Info ------------------------------------------------------------------------------------ */}
         <div className="paymentContainer">
           <div id="paymentRadio">
             <label>
@@ -239,6 +246,7 @@ export default function OrderForm() {
           </div>
         </div>
 
+        {/* Send order button ---------------------------------------------------------------- */}
         <div className="buttonContainer">
           <button
             type="submit"
@@ -257,6 +265,18 @@ export default function OrderForm() {
           }).format(total)}
         />
       </form>
+
+      {/* Toastify message after order is sent ------------------------------------------------- */}
+      <ToastContainer
+        position="top-center"
+        autoClose={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable={false}
+        theme="light"
+      />
     </div>
   );
 }

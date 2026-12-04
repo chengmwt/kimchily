@@ -18,9 +18,6 @@ const MenuItems = () => {
           salty, spicy, and sour flavours all with a natural fizz. Great pairing
           for any dish!
         </p>
-        {/* <p>Rich in probiotics, fiber, vitamins, and
-          minerals. High in antioxidants, supporting gut health, immunity,
-          weight management, and cholesterol.</p> */}
       </li>
 
       {/* Aged Kimchi ----------------------------------------- */}
@@ -35,9 +32,6 @@ const MenuItems = () => {
           soft texture - commonly used in stews or fried rice. Aged kimchi
           boosts lactic acid bateria to help digestion.
         </p>
-        {/* <p>It is rich in
-          lactic acid bacteria that support digestion, immunity, and overall
-          health.</p> */}
       </li>
 
       {/* Extra Spicy Kimchi ----------------------------------------- */}

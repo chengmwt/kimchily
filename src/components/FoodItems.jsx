@@ -18,9 +18,6 @@ const MenuItems = () => {
           sauce, and topped with a fried egg. Can be paired with our soy garlic
           marinated drumstick.
         </p>
-        {/* <p>Rich in probiotics, fiber, vitamins, and
-          minerals. High in antioxidants, supporting gut health, immunity,
-          weight management, and cholesterol.</p> */}
       </li>
 
       {/* Kimchi Stew ----------------------------------------- */}
@@ -37,7 +34,6 @@ const MenuItems = () => {
           rice.
         </p>
       </li> */}
-      
     </div>
   );
 };

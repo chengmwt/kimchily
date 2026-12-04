@@ -32,19 +32,7 @@
   margin-bottom: 50px;
 }
 
-/* Service areas (Newcastle, Bowmanville, Orono) ---------------------------- */
-
-.serviceAreas h5 {
-  font-style: italic;
-}
-
-/* #takeout {
-  display: flex;
-  margin-left: -26.5667px;
-  padding-top: 20px;
-  justify-content: flex-start;
-  align-items: center;
-} */
+/* Delivery (Newcastle, Bowmanville, Orono, Newtonville) ---------------------------- */
 
 .freeDelivery {
   display: flex;
@@ -59,6 +47,7 @@
   opacity: 60%;
 }
 
+/* Catering ----------------------------------------------------------------------- */
 .catering {
   display: flex;
   padding-top: 50px;
@@ -66,37 +55,8 @@
   align-items: center;
 }
 
-.justifyCenter {
-  text-align: center;
-}
-
-.orderButton {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.orderButton .button {
-  border: #921406 3px solid;
-  background-color: transparent;
-  padding: 10px;
-  justify-content: center;
-}
-
-/* How to order ---------------------------------------------------------- */
-
-/* .howToOrder {
-  display: flex;
-  margin-top: 50px;
-  justify-content: center;
-} */
-
-.howToOrder #phoneIcon {
-  margin-right: 5px;
-}
-
-.howToOrder div h3 {
-  margin: 0;
+.catering h5 {
+  font-style: italic;
 }
 
 /* Image section of order page ---------------------------------------------- */

@@ -2,6 +2,10 @@
   max-width: 487.383px;
 }
 
+.contactInfo {
+  margin-bottom: 20px;
+}
+
 .contactFields {
   display: flex;
   flex-direction: column;

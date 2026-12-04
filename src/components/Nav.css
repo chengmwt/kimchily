@@ -99,6 +99,13 @@
 
 /* Media ------------------------------------------------------------------------ */
 
+@media only screen and (max-width: 1020px) {
+.navContainer a {
+  font-size: 1.1rem;
+}
+
+}
+
 @media only screen and (max-width: 900px) {
   .nav {
     display: none;

@@ -20,7 +20,7 @@ const Contact = () => {
             <h1>Contact us</h1>
           </div>
 
-          {/* New style phone and email ---------------------------------------------------------------- */}
+          {/* Phone and email ---------------------------------------------------------------- */}
 
           <div className="phoneEmailWrapper">
             <a href={`mailto:${email}`}>
@@ -55,8 +55,6 @@ const Contact = () => {
               </div>
             </div>
           </div>
-
-          {/* Google Maps ------------------------------------------------------------------------------- */}
         </div>
 
         {/* Hours of operation */}
@@ -66,6 +64,7 @@ const Contact = () => {
             <h4>Hours may vary on holidays</h4>
           </div>
 
+          {/* Google Maps ------------------------------------------------------------------------------- */}
           <div className="map">
             <div className="address">
               <a href="https://www.google.com/maps/search/?api=1&query=KIMCHILY%NEWCASTLE%ONTARIO">
