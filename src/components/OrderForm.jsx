@@ -99,7 +99,12 @@ export default function OrderForm() {
           <label className="contactFields">
             <h4>Name</h4>
 
-            <input type="text" name="name" placeholder="(required)" required />
+            <input
+              type="text"
+              name="name"
+              placeholder="(required)"
+              autoComplete="given-name"
+            />
           </label>
 
           <label className="contactFields">
@@ -121,6 +126,7 @@ export default function OrderForm() {
               type="email"
               name="email"
               placeholder="(required)"
+              autoComplete="email"
               required
             />
           </label>

@@ -44,6 +44,10 @@
   align-items: flex-start;
 }
 
+.etransferLabel h4 {
+  width: 220px;
+}
+
 #addressFields {
   display: flex;
   flex-grow: 0.5;
