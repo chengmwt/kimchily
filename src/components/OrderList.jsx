@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import "./OrderList.css";
+import { Tooltip } from "react-tooltip";
 
 const OrderList = ({ delivery, getTotal }) => {
   // Set qty for food items -------------------------------------------------------------
@@ -47,9 +48,36 @@ const OrderList = ({ delivery, getTotal }) => {
     friedRiceQty == 0 && setDrumstickQty(0);
   }, [friedRiceQty]);
 
+  // Max drumstick qty tooltip ------------------------------------------------------------------
+  const [tooltipOpen, setTooltipOpen] = useState(false);
+
+  // Set tooltip open when drumstick qty exceeds 2 per fried rice ------------------------------
+  useEffect(() => {
+    drumstickQty > 2 * friedRiceQty &&
+      friedRiceQty != 0 &&
+      (setTooltipOpen(true), setDrumstickQty(2 * friedRiceQty));
+  });
+
+  // Close tooltip when clicking anywhere on page --------------------------------------------
+  useEffect(() => {
+    const handlePageClick = () => {
+      setTooltipOpen(false);
+    };
+
+    document.addEventListener("click", handlePageClick);
+
+    // Clean up the listener when the component unmounts
+    return () => {
+      document.removeEventListener("click", handlePageClick);
+    };
+  }, []);
+
   return (
     // Container for order list -------------------------------------------------
-    <div className="orderListContainer">
+    <div
+      className="orderListContainer"
+      onFocus={() => setTooltipOpen(false)}
+    >
       {/* Kimchi Order List -------------------------------------------------- */}
       <div className="kimchiOrderList">
         {/* Kimchi order list header ------------------------------------------------------------ */}
@@ -205,6 +233,7 @@ const OrderList = ({ delivery, getTotal }) => {
                 // disabled
                 onChange={(e) => {
                   setFriedRiceQty(e.target.value);
+                  setTooltipOpen(false);
                 }}
               />
             </h4>
@@ -224,8 +253,20 @@ const OrderList = ({ delivery, getTotal }) => {
                 name="Drumstick"
                 placeholder="qty"
                 value={drumstickQty == 0 ? "qty" : drumstickQty}
-                onChange={(e) => setDrumstickQty(e.target.value)}
+                onChange={(e) => {
+                  setDrumstickQty(e.target.value);
+                  setTooltipOpen(false);
+                }}
                 disabled={friedRiceQty == 0 ? true : false}
+                data-tooltip-id="maxDrumstickQty"
+                data-tooltip-content={"Maximum 2 drumsticks per fried rice"}
+              />
+
+              {/* Tooltip ------------------------------------------------------------------------- */}
+              <Tooltip
+                id="maxDrumstickQty"
+                isOpen={tooltipOpen}
+                style={{ backgroundColor: "#921406", color: "#f4e1bd" }}
               />
             </h4>
           </div>
