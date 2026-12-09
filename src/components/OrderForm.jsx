@@ -106,6 +106,7 @@ export default function OrderForm() {
               name="name"
               placeholder="(required)"
               autoComplete="given-name"
+              required
             />
           </label>
 
@@ -119,6 +120,7 @@ export default function OrderForm() {
               placeholder="(required)"
               value={phoneNumber}
               onChange={setPhoneNumber}
+              required
             />
           </label>
 
