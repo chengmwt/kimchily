@@ -1,13 +1,31 @@
 /* Button component for homepage ---------------------------------------------------------- */
 
-.button {
-    margin: 0 5% 10%;
-}
-
 .button:hover {
-    box-shadow: 0 9px 18px 0 rgba(0,0,0,0.6);
+  box-shadow: 0 9px 18px 0 rgba(0, 0, 0, 0.6);
 }
 
-.button {
-    margin: 0 20px;
+.floatingButtons {
+  position: sticky;
+  bottom: -100px;
+  margin-bottom: -120px;
+  transform: translateY(-120px);
+  display: flex;
+  justify-content: end;
+  margin-right: 20px;
+}
+
+.floatingButtons button {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: #921406;
+  color: #f4e1bd;
+  /* padding: 15px 32px; */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+
+  border: 1px solid #f4e1bd;
+  box-shadow: 0 6px 12px 0 rgba(0, 0, 0, 0.6);
 }

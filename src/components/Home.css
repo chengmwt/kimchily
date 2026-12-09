@@ -2,12 +2,13 @@
 
 .homeContainer {
   scroll-margin-top: 60px; /* This sets the offset for the link */
+  margin-top: 60px;
   height: calc(100vh - 60px);
 }
 
 
 /* Wrapper to position buttons -------------------------------------------------------- */
-.buttonWrapper {
+/* .buttonWrapper {
   margin-top: 60px;
   height: 100%;
   width: auto;
@@ -19,13 +20,13 @@
 .buttons {
   margin-bottom: 5%;
   margin-left: 5%;
-}
+} */
 
 
 /* Media ----------------------------------------------------------------------------------- */
 
 @media only screen and (max-width: 900px) {
-  .buttons {
+  /* .buttons {
     display: flex;
     justify-content: center;
     margin: 0 0 10% 0;
@@ -33,5 +34,5 @@
 
   .buttonWrapper {
     justify-content: center;
-  }
+  } */
 }
