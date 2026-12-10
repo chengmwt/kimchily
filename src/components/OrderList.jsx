@@ -35,7 +35,7 @@ const OrderList = ({ delivery, getTotal }) => {
     drumstickPrice * drumstickQty;
 
   // Set delivery fee based on subtotal -----------------------------------------------------------------
-  const deliveryFee = subtotal >= 35 ? 0 : delivery ? 3 : 0;
+  const deliveryFee = subtotal >= 35 ? 0 : delivery=="delivery" ? 3 : 0;
 
   // Calculate total -------------------------------------------------------------------------------
   const total = subtotal + deliveryFee;

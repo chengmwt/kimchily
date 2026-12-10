@@ -69,7 +69,7 @@ export default function OrderForm() {
   const [phoneNumber, setPhoneNumber] = useState();
 
   // Set delivery or pickup ------------------------------------------------------------
-  const [delivery, setDelivery] = useState(null);
+  const [delivery, setDelivery] = useState("");
 
   // Set cash or e-transfer ---------------------------------------------------------
   const [payment, setPayment] = useState("");
@@ -148,7 +148,7 @@ export default function OrderForm() {
               name="delivery"
               value="Delivery"
               onChange={() => {
-                setDelivery(true);
+                setDelivery("delivery");
               }}
               required
             />
@@ -161,28 +161,24 @@ export default function OrderForm() {
               name="delivery"
               value="Pick up"
               onChange={() => {
-                setDelivery(false);
+                setDelivery("pickup");
               }}
               required
             />
             <h4>Pick up</h4>
           </label>
         </div>
-        {delivery ? (
-          <div id="takeout" className="freeDelivery">
-            <h5>
-              Free delivery to Newcastle, Bowmanville, Orono, and Newtonville on
-              orders $35 or more.
-            </h5>
-          </div>
-        ) : (
-          ""
-        )}
 
-        {/* Address (only displayed if delivery is selected) -------------------------------------------- */}
+        {/* Display address form fields or pick up location based on delivery state selection -------------------------------------------- */}
         <div>
-          {delivery ? (
+          {delivery == "delivery" ? (
             <div>
+              <div id="takeout" className="freeDelivery">
+                <h5>
+                  Free delivery to Newcastle, Bowmanville, Orono, and
+                  Newtonville on orders $35 or more.
+                </h5>
+              </div>
               <label className="contactFields">
                 <h4>Address</h4>
                 <div id="addressFields">
@@ -214,8 +210,8 @@ export default function OrderForm() {
                 </div>
               </label>
             </div>
-          ) : (
-            <div style={{marginLeft: '20px'}}>
+          ) : delivery == "pickup" ? (
+            <div style={{ marginLeft: "20px" }}>
               <div className="map">
                 <div className="address">
                   <a href="https://www.google.com/maps/search/?api=1&query=KIMCHILY%NEWCASTLE%ONTARIO">
@@ -234,6 +230,8 @@ export default function OrderForm() {
                 />
               </div>
             </div>
+          ) : (
+            ""
           )}
         </div>
 
