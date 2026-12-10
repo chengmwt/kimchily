@@ -67,7 +67,7 @@ const Contact = () => {
           {/* Google Maps ------------------------------------------------------------------------------- */}
           <div className="map">
             <div className="address">
-              <a href="https://www.google.com/maps/search/?api=1&query=KIMCHILY%NEWCASTLE%ONTARIO"  target="_blank">
+              <a href="https://www.google.com/maps/search/?api=1&query=KIMCHILY&query_place_id=ChIJ_0K-jPCp1YkRy9ho1b7Yxvw"  target="_blank">
                 <p>11 Rogerson St. Newcastle, ON L1B 0W4</p>
               </a>
             </div>
