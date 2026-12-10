@@ -214,7 +214,7 @@ export default function OrderForm() {
             <div style={{ marginLeft: "20px" }}>
               <div className="map">
                 <div className="address">
-                  <a href="https://www.google.com/maps/search/?api=1&query=KIMCHILY%NEWCASTLE%ONTARIO">
+                  <a href="https://www.google.com/maps/search/?api=1&query=KIMCHILY%NEWCASTLE%ONTARIO" target="_blank">
                     <p>11 Rogerson St</p>
                     <p>Newcastle, ON L1B 0W4</p>
                   </a>
