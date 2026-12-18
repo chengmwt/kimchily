@@ -40,7 +40,7 @@ const OrderList = ({ delivery, getTotal }) => {
   // Calculate total -------------------------------------------------------------------------------
   const total = subtotal + deliveryFee;
 
-  // Pass total to Order Form component total changes ------------------------------------------------
+  // Pass total to OrderForm component total changes ------------------------------------------------
   useEffect(() => getTotal(total), [total]);
 
   // Set drumstick qty to 0 if fried rice is 0 ---------------------------------------------------

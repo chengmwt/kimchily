@@ -9,7 +9,7 @@ export default function OrderForm() {
   // Sending form to email to web3form -------------------------------------------------
   const [result, setResult] = useState("");
 
-  const onSubmit = async (event) => {
+  const handleSendData = async (event) => {
     event.preventDefault();
     const formData = new FormData(event.target);
     formData.append("access_key", "9239d7ac-4783-43c5-9893-97d8a6032737");
@@ -20,16 +20,24 @@ export default function OrderForm() {
     });
 
     const data = await response.json();
-    setResult(data.success ? orderSuccess : orderFailed);
+    setResult(
+      data.success
+        ? () => {
+            orderSuccess();
+            console.log("sent");
+          }
+        : orderFailed,
+    );
   };
 
-  // Toastify success and failed messages -------------------------------------------
+  // Toastify messages -------------------------------------------
   const orderSuccess = () => {
     toast(
       <div>
+        <h4 style={{ marginBottom: "20px" }}>We've got your order!</h4>
         <p>
-          Your order has been placed! We will reach out shortly to confirm your
-          order.{" "}
+          {`We will reach out shortly to confirm your 
+          ${delivery} timing.`}{" "}
         </p>
         <br />
         <p>
@@ -42,24 +50,35 @@ export default function OrderForm() {
           </a>
         </p>
       </div>,
-      { toastId: "unique-save-id" },
+      { containerId: "sent", toastId: "success" },
     );
     setIsClicked(true);
   };
   const orderFailed = () => {
     toast(
-      <p>
-        ERROR: Your order could not be placed. Please let us know at{" "}
-        <a
-          style={{ textDecoration: "underline" }}
-          href="mailto:kimchilykitchen@gmail.com"
-        >
-          kimchilykitchen@gmail.com
-        </a>
-      </p>,
-      { toastId: "unique-save-id" },
+      <div>
+        <p>
+          ERROR: Your order could not be placed. Please reach out to us at{" "}
+          <a
+            style={{ textDecoration: "underline" }}
+            href="mailto:kimchilykitchen@gmail.com"
+          >
+            kimchilykitchen@gmail.com
+          </a>
+        </p>
+      </div>,
+      { containerId: "sent", toastId: "failed" },
     );
     setIsClicked(true);
+  };
+  const noItemSelected = (event) => {
+    event.preventDefault();
+    toast(
+      <div>
+        <p>Please select at least one item</p>
+      </div>,
+      { containerId: "notSent", toastId: "noItemSelected" },
+    );
   };
 
   // Set disabled state for order button after pressing once ---------------------------
@@ -85,7 +104,7 @@ export default function OrderForm() {
     <div className="orderFormContainer">
       {/* Order form ----------------------------------------------------------- */}
       <form
-        onSubmit={onSubmit}
+        onSubmit={total == 0 ? noItemSelected : handleSendData}
         style={{
           display: "flex",
           flexDirection: "column",
@@ -214,7 +233,10 @@ export default function OrderForm() {
             <div style={{ marginLeft: "20px" }}>
               <div className="map">
                 <div className="address">
-                  <a href="https://www.google.com/maps/search/?api=1&query=KIMCHILY&query_place_id=ChIJ_0K-jPCp1YkRy9ho1b7Yxvw" target="_blank">
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=KIMCHILY&query_place_id=ChIJ_0K-jPCp1YkRy9ho1b7Yxvw"
+                    target="_blank"
+                  >
                     <p>11 Rogerson St</p>
                     <p>Newcastle, ON L1B 0W4</p>
                   </a>
@@ -286,9 +308,10 @@ export default function OrderForm() {
         />
       </form>
 
-      {/* Toastify message after order is sent ------------------------------------------------- */}
+      {/* Toast message after order is sent ------------------------------------------------- */}
       <ToastContainer
         position="top-center"
+        containerId="sent"
         autoClose={false}
         newestOnTop={false}
         closeOnClick
@@ -296,6 +319,23 @@ export default function OrderForm() {
         pauseOnFocusLoss
         draggable={false}
         theme="light"
+        closeButton={false}
+      />
+
+      {/* Toast message if checkout total is 0 ------------------------------------------------ */}
+      <ToastContainer
+        position="top-right"
+        containerId="notSent"
+        autoClose={4000}
+        hideProgressBar={true}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss={false}
+        draggable={false}
+        pauseOnHover={false}
+        theme="light"
+        closeButton={false}
       />
     </div>
   );
