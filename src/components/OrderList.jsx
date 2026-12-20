@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import "./OrderList.css";
 import { Tooltip } from "react-tooltip";
 
-const OrderList = ({ delivery, getTotal }) => {
+const OrderList = ({getSubtotal }) => {
   // Set qty for food items -------------------------------------------------------------
   const [regOrgQty, setRegOrgQty] = useState(0);
   const [lgOrgQty, setLgOrgQty] = useState(0);
@@ -34,14 +34,8 @@ const OrderList = ({ delivery, getTotal }) => {
     friedRicePrice * friedRiceQty +
     drumstickPrice * drumstickQty;
 
-  // Set delivery fee based on subtotal -----------------------------------------------------------------
-  const deliveryFee = subtotal >= 35 ? 0 : delivery=="delivery" ? 3 : 0;
-
-  // Calculate total -------------------------------------------------------------------------------
-  const total = subtotal + deliveryFee;
-
-  // Pass total to OrderForm component total changes ------------------------------------------------
-  useEffect(() => getTotal(total), [total]);
+  // Pass subtotal to OrderForm component when subtotal changes -----------------------------------------
+  useEffect(() => getSubtotal(subtotal), [subtotal]);
 
   // Set drumstick qty to 0 if fried rice is 0 ---------------------------------------------------
   useEffect(() => {
@@ -74,10 +68,7 @@ const OrderList = ({ delivery, getTotal }) => {
 
   return (
     // Container for order list -------------------------------------------------
-    <div
-      className="orderListContainer"
-      onFocus={() => setTooltipOpen(false)}
-    >
+    <div className="orderListContainer" onFocus={() => setTooltipOpen(false)}>
       {/* Kimchi Order List -------------------------------------------------- */}
       <div className="kimchiOrderList">
         {/* Kimchi order list header ------------------------------------------------------------ */}
@@ -278,31 +269,6 @@ const OrderList = ({ delivery, getTotal }) => {
           <h4>$16.00 (+steamed rice for $1.00)</h4>
           </div>
           </div> */}
-      </div>
-
-      {/* Checkout subtotal, delivery, and total ------------------------------------------------- */}
-      <div className="totalPriceContainer">
-        <p>Subtotal:</p>
-        <p>
-          {Intl.NumberFormat("en-CA", {
-            style: "currency",
-            currency: "CAD",
-          }).format(subtotal)}
-        </p>
-        <p style={{ opacity: "65%" }}>Delivery:</p>
-        <p style={{ opacity: "65%" }}>
-          {Intl.NumberFormat("en-CA", {
-            style: "currency",
-            currency: "CAD",
-          }).format(deliveryFee)}
-        </p>
-        <p>Total:</p>
-        <p>
-          {Intl.NumberFormat("en-CA", {
-            style: "currency",
-            currency: "CAD",
-          }).format(subtotal + deliveryFee)}
-        </p>
       </div>
     </div>
   );

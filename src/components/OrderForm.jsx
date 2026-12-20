@@ -4,6 +4,7 @@ import "./OrderForm.css";
 import PhoneInput from "react-phone-number-input/input";
 import OrderList from "./OrderList";
 import { ToastContainer, toast } from "react-toastify";
+import Checkout from "./Checkout"
 
 export default function OrderForm() {
   // Sending form to email to web3form -------------------------------------------------
@@ -12,7 +13,6 @@ export default function OrderForm() {
   const handleSendData = async (event) => {
     event.preventDefault();
     const formData = new FormData(event.target);
-    // const filteredFormData = {};
 
     // API key -------------------------------------------------------------------------
     formData.append("access_key", "9239d7ac-4783-43c5-9893-97d8a6032737");
@@ -47,7 +47,7 @@ export default function OrderForm() {
     );
   };
 
-  // Toastify messages -------------------------------------------
+  // Toastify messages (success, failed, no items selected) -------------------------------------------
   const orderSuccess = () => {
     toast(
       <div>
@@ -110,18 +110,24 @@ export default function OrderForm() {
   // Set cash or e-transfer ---------------------------------------------------------
   const [payment, setPayment] = useState("");
 
-  // Calculate checkout total -------------------------------------------------------
-  const [total, setTotal] = useState(0);
-  const getTotal = (total) => {
-    setTotal(total);
+  // Get subtotal from OrderList -------------------------------------------------------
+  const [subtotal, setSubtotal] = useState(0);
+  const getSubtotal = (subtotal) => {
+    setSubtotal(subtotal);
   };
+
+  // Set delivery fee based on subtotal ($35 order free delivery) ----------------------------------------
+  const deliveryFee = subtotal >= 35 ? 0 : delivery == "delivery" ? 3 : 0;
+
+  // Calculate total -------------------------------------------------------------------------------
+  const total = subtotal + deliveryFee;
 
   return (
     // Container for order form ---------------------------------------------------
     <div className="orderFormContainer">
       {/* Order form ----------------------------------------------------------- */}
       <form
-        onSubmit={total == 0 ? noItemSelected : handleSendData}
+        onSubmit={subtotal == 0 ? noItemSelected : handleSendData}
         style={{
           display: "flex",
           flexDirection: "column",
@@ -129,7 +135,11 @@ export default function OrderForm() {
         }}
       >
         {/* Order list component (passing delivery state and retreiving checkout total from component) --- */}
-        <OrderList delivery={delivery} getTotal={getTotal} />
+        <OrderList getSubtotal={getSubtotal} />
+
+        {/* Display checkout section (pass subtotal, delivery fee, and total) --------------------------- */}
+        <Checkout subtotal={subtotal} deliveryFee={deliveryFee} total={total}/>
+        
 
         {/* Contact Info --------------------------------------------------------------------------- */}
         {/* Name --------------------------------------------------------------- */}
