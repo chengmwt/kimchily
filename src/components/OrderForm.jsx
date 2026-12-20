@@ -12,7 +12,13 @@ export default function OrderForm() {
   const handleSendData = async (event) => {
     event.preventDefault();
     const formData = new FormData(event.target);
+
+    // Append user entered name to web3form email subject ---------------------------------
+    const emailOrderName = formData.get("name");
+    const emailSubject = `New order from ${emailOrderName}`;
+
     formData.append("access_key", "9239d7ac-4783-43c5-9893-97d8a6032737");
+    formData.append("subject", emailSubject);
 
     const response = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
