@@ -12,17 +12,29 @@ export default function OrderForm() {
   const handleSendData = async (event) => {
     event.preventDefault();
     const formData = new FormData(event.target);
+    // const filteredFormData = {};
+
+    // API key -------------------------------------------------------------------------
+    formData.append("access_key", "9239d7ac-4783-43c5-9893-97d8a6032737");
 
     // Append user entered name to web3form email subject ---------------------------------
     const emailOrderName = formData.get("name");
     const emailSubject = `New order from ${emailOrderName}`;
-
-    formData.append("access_key", "9239d7ac-4783-43c5-9893-97d8a6032737");
     formData.append("subject", emailSubject);
 
+    // Filter out blank qty values of food items ------------------------------------------
+    const filteredFormData = Object.fromEntries(
+      [...formData].filter(([, val]) => String(val).trim() !== ""),
+    );
+
+    // Post form data using application/json ---------------------------------------------
     const response = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
-      body: formData,
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(filteredFormData),
     });
 
     const data = await response.json();
@@ -30,7 +42,6 @@ export default function OrderForm() {
       data.success
         ? () => {
             orderSuccess();
-            console.log("sent");
           }
         : orderFailed,
     );
