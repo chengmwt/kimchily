@@ -149,7 +149,7 @@ export default function OrderForm() {
 
             <input
               type="text"
-              name="name"
+              name="firstName"
               placeholder="(required)"
               autoComplete="given-name"
               required
